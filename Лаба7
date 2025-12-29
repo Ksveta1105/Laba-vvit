@@ -1,0 +1,57 @@
+class Employee:
+    def __init__(self, name, emp_id):
+        self.name = name
+        self.emp_id = emp_id
+
+    def get_info(self):
+        return f'Employee ID: {self.emp_id}, Name: {self.name}'
+
+class Manager(Employee):
+    def __init__(self, name, emp_id, department):
+        # Инициализация атрибутов базового класса
+        Employee.__init__(self, name, emp_id)
+        self.department = department
+
+    def manage_project(self, project_name):
+        return f'Manager {self.name} is managing the project: {project_name}'
+
+class Technician(Employee):
+    def __init__(self, name, emp_id, specialization):
+        # Инициализация атрибутов базового класса
+        Employee.__init__(self, name, emp_id)
+        self.specialization = specialization
+
+    def perform_maintenance(self):
+        return f'Technician {self.name} is performing maintenance in {self.specialization}'
+
+class TechManager(Manager, Technician):
+    def __init__(self, name, emp_id, department, specialization):
+        # Инициализация атрибутов обоих базовых классов
+        Manager.__init__(self, name, emp_id, department)
+        Technician.__init__(self, name, emp_id, specialization)
+        self.team = []
+
+    def add_employee(self, employee):
+        self.team.append(employee)
+
+    def get_team_info(self):
+        team_info = [employee.get_info() for employee in self.team]
+        return f'TechManager {self.name} manages the following team:\n' + '\n'.join(team_info)
+
+
+# Создание объектов
+employee1 = Employee("Alice", 1)
+manager1 = Manager("Ivan", 2, "Sales")
+technician1 = Technician("Ira", 3, "Electrical")
+tech_manager1 = TechManager("Sveta", 4, "IT", "Networking")
+
+# Добавление сотрудников в команду TechManager
+tech_manager1.add_employee(employee1)
+tech_manager1.add_employee(manager1)
+tech_manager1.add_employee(technician1)
+
+# Демонстрация функциональности
+print(employee1.get_info())
+print(manager1.manage_project("Project X"))
+print(technician1.perform_maintenance())
+print(tech_manager1.get_team_info())
